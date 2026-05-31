@@ -1,6 +1,18 @@
-# Gainbrief 发布台
+# Loam GEO Hub
 
-这是一个独立的 Gainbrief REST API 发布后台。
+这是一个独立的 GEO 内容生产与多渠道发布后台，可连接 Gainbrief REST API 进行发文。
+
+## English Overview
+
+Loam GEO Hub is a local-first GEO content production and multi-channel
+publishing console. It helps operators collect web/RSS sources, rewrite and
+translate drafts, inspect citation and quality risks, generate cover prompts,
+route different AI tasks to separate model APIs, and publish through Gainbrief,
+WordPress REST, webhooks, static-site export, or platform bridges for X, WeChat
+Official Accounts, Toutiao, Weibo, Xiaohongshu, Substack, and Reddit.
+
+Runtime data and secrets stay local in the ignored `data/` directory. Start it
+with `pnpm install && pnpm dev`, then open `http://127.0.0.1:5173/`.
 
 ## 功能
 

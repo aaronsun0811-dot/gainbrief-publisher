@@ -1,4 +1,4 @@
-# Public Release Notes
+# Loam GEO Hub Public Release Notes
 
 This repository is safe to publish as source code. Runtime data is intentionally
 kept outside git.

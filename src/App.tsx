@@ -12375,10 +12375,10 @@ ${baseBody}`;
     <div className="app-shell">
       <aside className="side">
 	        <div className="brand">
-	          <div className="brand-mark">G</div>
+	          <div className="brand-mark">L</div>
 	          <div>
-	            <div className="brand-title">Gainbrief 发布台</div>
-	            <div className="brand-subtitle">内容发布工作台</div>
+	            <div className="brand-title">Loam GEO Hub</div>
+	            <div className="brand-subtitle">GEO 内容发布中枢</div>
 	          </div>
 	        </div>
 

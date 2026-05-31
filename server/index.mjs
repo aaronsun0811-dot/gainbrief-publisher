@@ -4853,7 +4853,7 @@ function budgetAlertWebhookPayload(settings, alert, event, generatedAt) {
   if (template === "custom") {
     const payload = {
       _app: {
-        name: "Gainbrief Publisher",
+        name: "Loam GEO Hub",
         source: "local",
       },
       _alert: alert,
@@ -4890,7 +4890,7 @@ function budgetAlertWebhookPayload(settings, alert, event, generatedAt) {
     event,
     generatedAt,
     app: {
-      name: "Gainbrief Publisher",
+      name: "Loam GEO Hub",
       source: "local",
     },
     alert,
@@ -4912,7 +4912,7 @@ function budgetAlertWebhookRequest(
   const body = JSON.stringify(payload);
   const headers = {
     "content-type": "application/json",
-    "user-agent": "Gainbrief-Publisher-Webhook/1.0",
+    "user-agent": "Loam-GEO-Hub-Webhook/1.0",
     "x-gainbrief-event": event,
   };
   const deliveryId = cleanString(options.deliveryId, 120);
@@ -7097,7 +7097,7 @@ async function fetchText(url, accept) {
       headers: {
         Accept: accept,
         "User-Agent":
-          "GainbriefPublisher/0.1 (+https://gainbrief.com; content collection)",
+          "LoamGEOHub/0.1 (+https://gainbrief.com; content collection)",
       },
       redirect: "follow",
       signal: controller.signal,
@@ -9176,7 +9176,7 @@ function distributionPostPayload(job, channel) {
     },
     knowledge_citations: sanitizeKnowledgeCitations(job.knowledgeCitations),
     generated_at: new Date().toISOString(),
-    source: "gainbrief-publisher",
+    source: "loam-geo-hub",
   };
 }
 
@@ -9301,7 +9301,7 @@ function staticSiteIndexHtml(entries) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Gainbrief Publisher Static Export</title>
+  <title>Loam GEO Hub Static Export</title>
   <style>
     body{margin:0;background:#f7f8f5;color:#17211b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     main{max-width:860px;margin:0 auto;padding:44px 20px 64px}
@@ -9477,7 +9477,7 @@ async function fetchCoverAsset(coverUrl, fallbackSeed) {
   const upstream = await fetch(parsed.href, {
     headers: {
       Accept: "image/*,*/*;q=0.2",
-      "User-Agent": "GainbriefPublisher/0.1 (+https://gainbrief.com; wordpress media sync)",
+      "User-Agent": "LoamGEOHub/0.1 (+https://gainbrief.com; wordpress media sync)",
     },
     redirect: "follow",
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
@@ -9777,7 +9777,7 @@ async function publishQueueJobToWebhook(jobs, index, job, channel, knowledgeCita
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Gainbrief-Publisher": "true",
+        "X-Loam-GEO-Hub": "true",
         "X-Gainbrief-Channel-Type": channel.type,
         "X-Gainbrief-Target-Platform": isSocialDistributionChannel(channel.type)
           ? channel.type
@@ -14972,7 +14972,7 @@ app.use((error, _request, response, _next) => {
 });
 
 app.listen(PORT, "127.0.0.1", () => {
-  console.log(`Gainbrief Publisher backend listening on http://127.0.0.1:${PORT}`);
+  console.log(`Loam GEO Hub backend listening on http://127.0.0.1:${PORT}`);
   void readAutomationSettingsRaw()
     .then(scheduleAutomation)
     .catch((error) => {
